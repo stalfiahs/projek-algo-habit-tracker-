@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Habit Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header><h1>Habit Tracker</h1><p id="tgl"></p></header>
+
+<section id="dashboard">
+  <div class="card hero">
+    <small>Streak terpanjang saat ini</small>
+    <div class="big" id="heroStreak">0 hari</div>
+    <small id="heroToday"></small>
+    <div class="prog"><span id="heroBar" style="width:0"></span></div>
+  </div>
+  <div class="card">
+    <h2>Kebiasaan hari ini</h2>
+    <div id="list"></div>
+    <form class="add" id="addDash"><input type="text" placeholder="Tambah kebiasaan, mis. Baca buku" maxlength="60" aria-label="Nama kebiasaan baru"><button>Tambah</button></form>
+  </div>
+  <div class="card">
+    <h2>Kalender bulanan</h2>
+    <div class="calbar"><button class="ghost" id="prev" aria-label="Bulan sebelumnya">‹</button><strong id="calTitle"></strong><button class="ghost" id="next" aria-label="Bulan berikutnya">›</button></div>
+    <select id="calHabit" aria-label="Pilih kebiasaan"></select>
+    <div class="grid" id="cal"></div>
+    <div class="legend"><span><i style="background:var(--blue)"></i>Semua selesai</span><span><i style="background:var(--soft)"></i>Sebagian</span><span id="hint">Pilih satu kebiasaan untuk mengubah hari lalu</span></div>
+  </div>
+</section>
+
+<section id="statistik">
+  <div class="card">
+    <div class="seg"><button id="pw" class="on">Mingguan</button><button id="pm">Bulanan</button></div>
+    <div id="stSum" class="empty"></div>
+  </div>
+  <div class="card"><h2>Selesai per hari</h2><div class="cols" id="cols"></div></div>
+  <div class="card"><h2>Keberhasilan tiap kebiasaan</h2><div id="stats"></div></div>
+</section>
+
+<section id="pengaturan">
+  <div class="card">
+    <h2>Tambah kebiasaan</h2>
+    <form class="add" id="addSet"><input type="text" placeholder="Nama kebiasaan baru" maxlength="60" aria-label="Nama kebiasaan baru"><button>Tambah</button></form>
+  </div>
+  <div class="card"><h2>Ubah atau hapus</h2><div id="manage"></div></div>
+</section>
+
+<section id="catatan">
+  <div class="card">
+    <h2>Catatan hari ini</h2>
+    <form id="noteForm"><textarea id="noteText" maxlength="500" placeholder="Mis. Hari ini berhasil bangun pagi, senang banget!" aria-label="Catatan"></textarea><button style="margin-top:8px">Simpan catatan</button></form>
+  </div>
+  <div class="card"><h2>Riwayat catatan</h2><div id="notes"></div></div>
+</section>
+</div>
+
+<nav>
+  <a href="#dashboard"><span>🏠</span>Beranda</a>
+  <a href="#statistik"><span>📊</span>Statistik</a>
+  <a href="#pengaturan"><span>⚙️</span>Pengaturan</a>
+  <a href="#catatan"><span>📝</span>Catatan</a>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
